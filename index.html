@@ -514,6 +514,12 @@
   }
 
   canvas { display: none; }
+
+.shelf-note{text-align:center;padding:clamp(26px,2.6vw,39px) 0 clamp(16px,1.8vw,28px);margin-top:30px;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.shelf-note strong{display:block;font-size:1.05rem;font-weight:700;line-height:1.45;letter-spacing:-.015em;text-wrap:balance}
+.shelf-note .discover{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--accent);font-size:1rem;text-decoration:none}
+.shelf-note .discover:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.25em}
+@media(max-width:520px){.shelf-note strong{font-size:1rem}.shelf-note .discover{font-size:.96rem}}
 </style>
 </head>
 <body>
@@ -640,6 +646,23 @@
     </div>
   </div>
 
+<div id="shelf" class="shelf-note">
+  <strong>There’s more on the shelf.</strong>
+  <a class="discover" href="https://unnecessary-instruments.patch34.workers.dev/?lang=en">Explore other instruments →</a>
+</div>
+<script>
+(() => {
+  const requested = new URLSearchParams(location.search).get('lang');
+  if (requested === 'ru' || (requested !== 'en' && /^ru(-|$)/i.test(navigator.language))) {
+    const note = document.getElementById('shelf');
+    note.lang = 'ru';
+    note.querySelector('strong').textContent = 'На полке есть и другие инструменты.';
+    const link = note.querySelector('a');
+    link.textContent = 'Посмотреть остальные →';
+    link.search = '?lang=ru';
+  }
+})();
+</script>
 </div>
 
 <script>
